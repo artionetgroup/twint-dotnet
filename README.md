@@ -7,8 +7,9 @@ refunds, certificate management, polling and mobile app switch, for .NET Framewo
 > TWINT AG; the name only describes the API this library talks to. The WSDL files come from the official TWINT PHP SDK
 > (MIT) and are credited in [NOTICE](NOTICE).
 
-**Status: preview.** Every operation is covered by tests against a scripted transport that replays messages validated
-against the official WSDL, but the library has not been run against the TWINT test environment yet.
+> ⚠️ **Status: preview – not yet validated against the TWINT test environment. Do not use in production yet.**
+> Every operation is covered by tests against a scripted transport that replays messages validated against the
+> official WSDL, but the library has not been run against a real TWINT environment so far.
 
 - Targets `net48` and `net10.0`. No dependency outside the framework.
 - Async API, `CancellationToken` everywhere, `decimal` amounts, enums for statuses, typed exceptions.
@@ -19,8 +20,12 @@ against the official WSDL, but the library has not been run against the TWINT te
 
 ## Installation
 
+The NuGet package will be published once the library has been validated against the TWINT test environment.
+Until then, build it from source:
+
 ```
-dotnet add package Artionet.Twint --prerelease
+git clone https://github.com/artionetgroup/twint-dotnet.git
+dotnet build -c Release
 ```
 
 (Not published on NuGet yet: until then, reference `src/Artionet.Twint/Artionet.Twint.csproj`.)
