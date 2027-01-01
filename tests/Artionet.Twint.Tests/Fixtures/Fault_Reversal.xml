@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:flt="http://service.twint.ch/fault/types/v10">
+  <soapenv:Body>
+    <soapenv:Fault>
+      <faultcode>soapenv:Server</faultcode>
+      <faultstring>Reversal amount exceeds paid amount</faultstring>
+      <detail>
+        <flt:ReversalError>
+          <flt:ErrorCode>
+            <flt:Code>1204</flt:Code>
+            <flt:Status>REVERSAL_ERROR</flt:Status>
+            <flt:DetailCode>1204.1</flt:DetailCode>
+            <flt:DetailDescription>Reversal amount exceeds paid amount</flt:DetailDescription>
+          </flt:ErrorCode>
+        </flt:ReversalError>
+      </detail>
+    </soapenv:Fault>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:hdr="http://service.twint.ch/header/types/v10" xmlns:mer="http://service.twint.ch/merchant/types/v10" xmlns:base="http://service.twint.ch/base/types/v10">
+  <soapenv:Header>
+    <hdr:ResponseHeaderElement>
+      <hdr:MessageId>5f1e2d3c-4b5a-4968-8776-655443322110</hdr:MessageId>
+    </hdr:ResponseHeaderElement>
+  </soapenv:Header>
+  <soapenv:Body>
+    <mer:EnrollCashRegisterResponseElement><mer:MessageHeader><mer:ExchangeId>0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d</mer:ExchangeId><mer:MessageDateTime>2027-01-01T10:00:00.000+01:00</mer:MessageDateTime></mer:MessageHeader><mer:MerchantReference><mer:MerchantUuid>8d2c5b8e-3f4a-4b7e-9c1d-2a6f0e5b7c91</mer:MerchantUuid></mer:MerchantReference><mer:Terminal><mer:TerminalUuid>1f2e3d4c-5b6a-4978-8695-a4b3c2d1e0f9</mer:TerminalUuid></mer:Terminal><mer:Terminal><mer:TerminalExternalId>webshop-old</mer:TerminalExternalId><mer:Status>INVALID_IBAN</mer:Status><mer:Status>INVALID_MCC</mer:Status></mer:Terminal></mer:EnrollCashRegisterResponseElement>
+  </soapenv:Body>
+</soapenv:Envelope>

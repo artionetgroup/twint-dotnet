@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:flt="http://service.twint.ch/fault/types/v10">
+  <soapenv:Body>
+    <soapenv:Fault>
+      <faultcode>soapenv:Server</faultcode>
+      <faultstring>Amount out of range</faultstring>
+      <detail>
+        <flt:InvalidAmount>
+          <flt:ErrorCode>
+            <flt:Code>1113</flt:Code>
+            <flt:Status>INPUT_ERROR_AMOUNT</flt:Status>
+            <flt:DetailCode>1113.1</flt:DetailCode>
+            <flt:DetailDescription>Amount out of range</flt:DetailDescription>
+          </flt:ErrorCode>
+        </flt:InvalidAmount>
+      </detail>
+    </soapenv:Fault>
+  </soapenv:Body>
+</soapenv:Envelope>

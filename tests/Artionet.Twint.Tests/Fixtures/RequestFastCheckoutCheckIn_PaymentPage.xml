@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:hdr="http://service.twint.ch/header/types/v10" xmlns:mer="http://service.twint.ch/merchant/types/v10" xmlns:base="http://service.twint.ch/base/types/v10">
+  <soapenv:Header>
+    <hdr:ResponseHeaderElement>
+      <hdr:MessageId>5f1e2d3c-4b5a-4968-8776-655443322110</hdr:MessageId>
+    </hdr:ResponseHeaderElement>
+  </soapenv:Header>
+  <soapenv:Body>
+    <mer:RequestFastCheckoutCheckInResponseElement><mer:CheckInNotification><mer:MerchantInformation><base:MerchantUuid>8d2c5b8e-3f4a-4b7e-9c1d-2a6f0e5b7c91</base:MerchantUuid><base:CashRegisterId>webshop-1</base:CashRegisterId></mer:MerchantInformation><mer:PairingUuid>c6f1d2e3-4a5b-4c6d-8e7f-9a0b1c2d3e4f</mer:PairingUuid><mer:PairingStatus>PAIRING_IN_PROGRESS</mer:PairingStatus></mer:CheckInNotification><mer:Token><base:DisplayToken>A1B2C3</base:DisplayToken><base:APIToken>0123456789abcdef</base:APIToken><base:QRCodeImage>data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAdAQAAAAB+6FqiAAAAcElEQVR4XmP4////DwY04oP4gQqG7zfjKxi+RFwEEiGBQCIYSHy/cr+C4YOoQwXD/2/1Pxi+uzQDxfJyfjB8ZTtSwfBp6aQfDJ8DZYGmfJQBqhO2Aiq5k/WD4UsAUPZLXBaQiDkIFLs/BWQHUAkWywHxKVTo7R9lFgAAAABJRU5ErkJggg==</base:QRCodeImage></mer:Token><mer:TwintURL>https://pay.example.test/twint/express/c6f1d2e3</mer:TwintURL></mer:RequestFastCheckoutCheckInResponseElement>
+  </soapenv:Body>
+</soapenv:Envelope>

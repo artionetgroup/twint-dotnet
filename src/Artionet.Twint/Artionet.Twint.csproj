@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
+    <RootNamespace>Artionet.Twint</RootNamespace>
+    <AssemblyName>Artionet.Twint</AssemblyName>
+    <Version>0.1.0-preview.1</Version>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <PackageId>Artionet.Twint</PackageId>
+    <Description>Unofficial .NET client for the TWINT Merchant Service (SOAP API v10): payments, Express Checkout, reversals, certificate management, polling and app-switch helpers. Not affiliated with TWINT AG.</Description>
+    <PackageTags>twint;payment;switzerland;soap;express-checkout</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../NOTICE" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="Artionet.Twint.Tests" />
+  </ItemGroup>
+
+</Project>

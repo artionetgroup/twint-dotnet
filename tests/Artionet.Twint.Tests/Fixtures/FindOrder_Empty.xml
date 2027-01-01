@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:hdr="http://service.twint.ch/header/types/v10" xmlns:mer="http://service.twint.ch/merchant/types/v10" xmlns:base="http://service.twint.ch/base/types/v10">
+  <soapenv:Header>
+    <hdr:ResponseHeaderElement>
+      <hdr:MessageId>5f1e2d3c-4b5a-4968-8776-655443322110</hdr:MessageId>
+    </hdr:ResponseHeaderElement>
+  </soapenv:Header>
+  <soapenv:Body>
+    <mer:FindOrderResponseElement/>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:hdr="http://service.twint.ch/header/types/v10" xmlns:mer="http://service.twint.ch/merchant/types/v10" xmlns:base="http://service.twint.ch/base/types/v10">
+  <soapenv:Header>
+    <hdr:ResponseHeaderElement>
+      <hdr:MessageId>5f1e2d3c-4b5a-4968-8776-655443322110</hdr:MessageId>
+    </hdr:ResponseHeaderElement>
+  </soapenv:Header>
+  <soapenv:Body>
+    <mer:MonitorOrderResponseElement><mer:MerchantInformation><base:MerchantUuid>8d2c5b8e-3f4a-4b7e-9c1d-2a6f0e5b7c91</base:MerchantUuid><base:CashRegisterId>webshop-1</base:CashRegisterId></mer:MerchantInformation><mer:Order type="PAYMENT_IMMEDIATE" confirmationNeeded="true"><mer:PostingType>GOODS</mer:PostingType><mer:RequestedAmount><base:Amount>49.90</base:Amount><base:Currency>CHF</base:Currency></mer:RequestedAmount><mer:MerchantTransactionReference>SO-1001</mer:MerchantTransactionReference><mer:PaymentAuthorizationType>FINAL_AUTH</mer:PaymentAuthorizationType><mer:Uuid>3b0c7a52-9d4e-4e8f-a1b2-6c3d5e7f9a10</mer:Uuid><mer:Status><mer:Status code="2">FAILURE</mer:Status><mer:Reason code="30">CLIENT_TIMEOUT</mer:Reason></mer:Status><mer:CreationTimestamp>2027-01-01T10:15:30.000+01:00</mer:CreationTimestamp><mer:PaymentAmount><mer:PaymentMethod>DEBIT</mer:PaymentMethod><mer:Amount><base:Amount>0</base:Amount><base:Currency>CHF</base:Currency></mer:Amount></mer:PaymentAmount></mer:Order><mer:PairingStatus>NO_PAIRING</mer:PairingStatus></mer:MonitorOrderResponseElement>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:flt="http://service.twint.ch/fault/types/v10">
+  <soapenv:Body>
+    <soapenv:Fault>
+      <faultcode>soapenv:Server</faultcode>
+      <faultstring>Renewal not allowed yet</faultstring>
+      <detail>
+        <flt:CertificateRenewalNotAllowed>
+          <flt:ErrorCode>
+            <flt:Code>1300</flt:Code>
+            <flt:Status>CERTIFICATE_RENEWAL_NOT_ALLOWED</flt:Status>
+            <flt:DetailCode>1300.1</flt:DetailCode>
+            <flt:DetailDescription>Renewal not allowed yet</flt:DetailDescription>
+          </flt:ErrorCode>
+        </flt:CertificateRenewalNotAllowed>
+      </detail>
+    </soapenv:Fault>
+  </soapenv:Body>
+</soapenv:Envelope>

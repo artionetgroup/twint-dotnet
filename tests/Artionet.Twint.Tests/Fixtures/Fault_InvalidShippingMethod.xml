@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:flt="http://service.twint.ch/fault/types/v10">
+  <soapenv:Body>
+    <soapenv:Fault>
+      <faultcode>soapenv:Server</faultcode>
+      <faultstring>Invalid shipping method</faultstring>
+      <detail>
+        <flt:InvalidShippingMethod>
+          <flt:ErrorCode>
+            <flt:Code>1110</flt:Code>
+            <flt:Status>INPUT_ERROR_VALIDATION</flt:Status>
+            <flt:DetailCode>1110.1</flt:DetailCode>
+            <flt:DetailDescription>Invalid shipping method</flt:DetailDescription>
+          </flt:ErrorCode>
+        </flt:InvalidShippingMethod>
+      </detail>
+    </soapenv:Fault>
+  </soapenv:Body>
+</soapenv:Envelope>

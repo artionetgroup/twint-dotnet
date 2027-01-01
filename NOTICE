@@ -1,0 +1,48 @@
+Artionet.Twint
+Copyright (c) 2027 Artionet. Licensed under the MIT License (see LICENSE).
+
+This project is not affiliated with, endorsed by or sponsored by TWINT AG.
+TWINT is a trademark of TWINT AG. The name is used only to describe the API
+this library connects to.
+
+-------------------------------------------------------------------------------
+Third-party material: TWINT Merchant Service WSDL and XSD, version 10
+-------------------------------------------------------------------------------
+
+The files in wsdl/v10/ are unmodified copies of resources/wsdl/v10/ from the
+official TWINT PHP SDK:
+
+  Project:  twint-ag/sdk ("PHP SDK for TWINT"), by TWINT AG
+  Source:   https://github.com/Twint-AG/sdk
+  Revision: d7498bf0794cb4ee6b357a23b09e19e41a9e5106 (2026-11-18)
+  License:  MIT, as declared in the "license" field of its composer.json
+
+Credit for these files goes to TWINT AG. The SDK repository does not contain a
+separate LICENSE file with a copyright line; the MIT terms below are reproduced
+with TWINT AG as copyright holder, as the SDK package declares.
+
+  Copyright (c) TWINT AG
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+
+The URL formats of the mobile app switch, the address format of the Express
+Checkout and the polling intervals were taken from the same SDK and from the
+official TWINT Shopware plugin (https://github.com/Twint-AG/twint-shopware-plugin,
+MIT). No code was copied from them: this library is an independent C#
+implementation.

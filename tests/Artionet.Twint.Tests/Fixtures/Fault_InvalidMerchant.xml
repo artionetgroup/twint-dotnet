@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:flt="http://service.twint.ch/fault/types/v10">
+  <soapenv:Body>
+    <soapenv:Fault>
+      <faultcode>soapenv:Server</faultcode>
+      <faultstring>Unknown merchant</faultstring>
+      <detail>
+        <flt:InvalidMerchant>
+          <flt:ErrorCode>
+            <flt:Code>1111</flt:Code>
+            <flt:Status>INPUT_ERROR_MERCHANT</flt:Status>
+            <flt:DetailCode>1111.1</flt:DetailCode>
+            <flt:DetailDescription>Unknown merchant</flt:DetailDescription>
+          </flt:ErrorCode>
+        </flt:InvalidMerchant>
+      </detail>
+    </soapenv:Fault>
+  </soapenv:Body>
+</soapenv:Envelope>

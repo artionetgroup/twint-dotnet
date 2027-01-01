@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+artifacts/
+*.p12
+*.pfx
+appsettings.Local.json
+samples/ConsoleDemo/appsettings.json
+.DS_Store
+._*

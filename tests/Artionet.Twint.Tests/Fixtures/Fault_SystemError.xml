@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:flt="http://service.twint.ch/fault/types/v10">
+  <soapenv:Body>
+    <soapenv:Fault>
+      <faultcode>soapenv:Server</faultcode>
+      <faultstring>Internal error</faultstring>
+      <detail>
+        <flt:SystemError>
+          <flt:ErrorCode>
+            <flt:Code>1000</flt:Code>
+            <flt:Status>SYSTEM_ERROR</flt:Status>
+            <flt:DetailCode>1000.1</flt:DetailCode>
+            <flt:DetailDescription>Internal error</flt:DetailDescription>
+          </flt:ErrorCode>
+        </flt:SystemError>
+      </detail>
+    </soapenv:Fault>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:flt="http://service.twint.ch/fault/types/v10">
+  <soapenv:Body>
+    <soapenv:Fault>
+      <faultcode>soapenv:Server</faultcode>
+      <faultstring>Order is already finalized</faultstring>
+      <detail>
+        <flt:StatusTransitionError>
+          <flt:ErrorCode>
+            <flt:Code>1200</flt:Code>
+            <flt:Status>STATUS_TRANSITION_ERROR</flt:Status>
+            <flt:DetailCode>1200.1</flt:DetailCode>
+            <flt:DetailDescription>Order is already finalized</flt:DetailDescription>
+          </flt:ErrorCode>
+        </flt:StatusTransitionError>
+      </detail>
+    </soapenv:Fault>
+  </soapenv:Body>
+</soapenv:Envelope>
