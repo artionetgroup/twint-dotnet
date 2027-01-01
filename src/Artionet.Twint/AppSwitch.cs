@@ -6,6 +6,7 @@ using System.Net.Http;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -14,13 +15,22 @@ namespace Artionet.Twint
     /// <summary>One TWINT app on iOS (each issuing bank has its own app and URL scheme).</summary>
     public sealed class IosAppScheme
     {
-        /// <summary>Creates an entry.</summary>
+        // Schemes published by TWINT have the form twint-issuerN:// (see the app-switch configuration). Anything else
+        // (javascript:, http:, control characters, extra path...) is refused, so that a tampered list cannot turn the
+        // link into something else.
+        private static readonly Regex SchemePattern = new Regex(@"\Atwint-[a-z0-9.+-]+://\z", RegexOptions.CultureInvariant);
+
+        /// <summary>Creates an entry. Throws <see cref="ArgumentException"/> when the scheme is not a TWINT scheme.</summary>
         public IosAppScheme(string urlScheme, string displayName)
         {
-            if (string.IsNullOrWhiteSpace(urlScheme)) throw new ArgumentException("Empty URL scheme.", nameof(urlScheme));
-            UrlScheme = urlScheme.Trim();
+            if (!IsValidScheme(urlScheme)) throw new ArgumentException("Not a TWINT app URL scheme (expected twint-...://).", nameof(urlScheme));
+            UrlScheme = urlScheme.ToLowerInvariant();
             DisplayName = displayName ?? string.Empty;
         }
+
+        /// <summary>Whether <paramref name="urlScheme"/> has the form <c>twint-xxx://</c> (letters, digits, <c>.+-</c>).</summary>
+        public static bool IsValidScheme(string? urlScheme) =>
+            urlScheme != null && SchemePattern.IsMatch(urlScheme.ToLowerInvariant());
 
         /// <summary>URL scheme, for example <c>twint-issuer1://</c>.</summary>
         public string UrlScheme { get; }
@@ -52,6 +62,14 @@ namespace Artionet.Twint
         public static string BuildAndroidIntentUrl(string token, string? browserFallbackUrl = null)
         {
             CheckToken(token);
+            if (browserFallbackUrl != null
+                && (!Uri.TryCreate(browserFallbackUrl, UriKind.Absolute, out var fallback)
+                    || (fallback.Scheme != Uri.UriSchemeHttps && fallback.Scheme != Uri.UriSchemeHttp)))
+            {
+                throw new ArgumentException("The fallback URL must be an absolute http(s) URL.", nameof(browserFallbackUrl));
+            }
+
+            // Every value coming from outside is percent-encoded: no ';', '#' or '&' can end the intent early.
             var parts = new[]
             {
                 "action=ch.twint.action.TWINT_PAYMENT",
@@ -69,6 +87,7 @@ namespace Artionet.Twint
 
         /// <summary>
         /// iOS URL for one issuer app: <c>{scheme}applinks/?al_applink_data={json}</c>, where the JSON carries the token.
+        /// The JSON is percent-encoded (the official PHP SDK sends it decoded; both are read the same by a URL parser).
         /// Show one link per entry of <see cref="GetIosAppSchemesAsync"/> and let the customer choose their bank.
         /// </summary>
         public static string BuildIosAppUrl(IosAppScheme app, string token)
@@ -77,7 +96,8 @@ namespace Artionet.Twint
             CheckToken(token);
             var json = "{\"app_action_type\":\"TWINT_PAYMENT\",\"extras\":{\"code\":\"" + JsonEscape(token) + "\"},"
                 + "\"referer_app_link\":{\"target_url\":\"\",\"url\":\"\",\"app_name\":\"EXTERNAL_WEB_BROWSER\"},\"version\":\"6.0\"}";
-            return app.UrlScheme + "applinks/?al_applink_data=" + json;
+            if (!IosAppScheme.IsValidScheme(app.UrlScheme)) throw new ArgumentException("Not a TWINT app URL scheme.", nameof(app));
+            return app.UrlScheme + "applinks/?al_applink_data=" + Uri.EscapeDataString(json);
         }
 
         /// <summary>iOS URL for a numeric token.</summary>
@@ -129,15 +149,19 @@ namespace Artionet.Twint
                 throw new TwintProtocolException("Invalid app-switch configuration.", ex);
             }
 
+            // Entries whose scheme is not a TWINT scheme are dropped.
             return (config?.List ?? new List<AppSwitchEntry>())
-                .Where(e => !string.IsNullOrWhiteSpace(e.Scheme))
+                .Where(e => IosAppScheme.IsValidScheme(e.Scheme))
                 .Select(e => new IosAppScheme(e.Scheme!, e.Name ?? string.Empty))
                 .ToList();
         }
 
+        private static readonly Regex TokenPattern = new Regex(@"\A[A-Za-z0-9_-]{1,64}\z", RegexOptions.CultureInvariant);
+
         private static void CheckToken(string token)
         {
-            if (string.IsNullOrWhiteSpace(token)) throw new ArgumentException("The token is required.", nameof(token));
+            // Numeric tokens (StartOrder) and display tokens (Express Checkout) are short alphanumeric strings.
+            if (token == null || !TokenPattern.IsMatch(token)) throw new ArgumentException("The token must be 1 to 64 letters, digits, '-' or '_'.", nameof(token));
         }
 
         private static string JsonEscape(string value)

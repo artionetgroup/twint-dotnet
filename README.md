@@ -177,6 +177,9 @@ switch (TwintAppSwitch.DetectDevice(Request.Headers["User-Agent"]))
 }
 ```
 
+- The iOS list is filtered: only schemes of the form `twint-xxx://` are kept (no `javascript:` or `http:` from a
+  tampered list). Tokens must be 1 to 64 letters, digits, `-` or `_`; every value in the URLs is percent-encoded
+  (the iOS JSON too, where the PHP SDK sends it decoded).
 - `order.QrCode` / `checkIn.BestQrCode` is the PNG rendered by TWINT, as a data URI (`DataUri`, `GetBytes()`).
 - To draw the code yourself (SVG, your colours), encode `order.QrCodePayload` (the numeric token) or
   `checkIn.QrCodePayload` (the display token) with any QR library. This library has no graphics dependency.

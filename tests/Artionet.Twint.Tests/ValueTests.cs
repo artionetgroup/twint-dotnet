@@ -140,14 +140,72 @@ namespace Artionet.Twint.Tests
             Assert.Throws<ArgumentException>(() => TwintAppSwitch.BuildAndroidIntentUrl(""));
         }
 
+        [Theory]
+        [InlineData("1;end#x")]
+        [InlineData("a&b")]
+        [InlineData("a#b")]
+        [InlineData("a\"b")]
+        [InlineData("12 34")]
+        [InlineData("12\n34")]
+        public void Tokens_that_could_break_the_url_are_refused(string token)
+        {
+            var app = new IosAppScheme("twint-issuer1://", "UBS TWINT");
+            Assert.Throws<ArgumentException>(() => TwintAppSwitch.BuildAndroidIntentUrl(token));
+            Assert.Throws<ArgumentException>(() => TwintAppSwitch.BuildIosAppUrl(app, token));
+        }
+
+        [Theory]
+        [InlineData("javascript:alert(1)//")]
+        [InlineData("javascript://")]
+        [InlineData("http://")]
+        [InlineData("https://evil.example/")]
+        [InlineData("twint-issuer1://evil")]
+        [InlineData("twint-issuer1:// ")]
+        [InlineData("twint-issuer1://\n")]
+        [InlineData("twint-iss\u0000uer1://")]
+        [InlineData("twint-://")]
+        [InlineData("xtwint-issuer1://")]
+        [InlineData("")]
+        public void Only_twint_schemes_are_accepted(string scheme)
+        {
+            Assert.False(IosAppScheme.IsValidScheme(scheme));
+            Assert.Throws<ArgumentException>(() => new IosAppScheme(scheme, "x"));
+        }
+
+        [Fact]
+        public void Tampered_entries_of_the_app_list_are_dropped()
+        {
+            const string json = "{\"appSwitchConfigList\":[{\"issuerUrlScheme\":\"javascript:alert(document.cookie)//\",\"displayName\":\"Evil\"},"
+                + "{\"issuerUrlScheme\":\"http://evil.example/\",\"displayName\":\"Evil 2\"},"
+                + "{\"issuerUrlScheme\":\"twint-issuer1://\\u0007\",\"displayName\":\"Control\"},"
+                + "{\"issuerUrlScheme\":\"TWINT-Issuer3://\",\"displayName\":\"Upper case\"}]}";
+            var apps = TwintAppSwitch.ParseIosAppSchemes(json);
+            Assert.Equal("twint-issuer3://", Assert.Single(apps).UrlScheme);
+        }
+
+        [Fact]
+        public void Fallback_url_is_encoded_and_must_be_http()
+        {
+            var url = TwintAppSwitch.BuildAndroidIntentUrl("123", "https://shop.example.ch/pay?a=1&b=2#end;x");
+            Assert.EndsWith(";S.browser_fallback_url=https%3A%2F%2Fshop.example.ch%2Fpay%3Fa%3D1%26b%3D2%23end%3Bx;end", url);
+            Assert.Equal(1, url.Split('#').Length - 1);
+            Assert.Throws<ArgumentException>(() => TwintAppSwitch.BuildAndroidIntentUrl("123", "javascript:alert(1)"));
+            Assert.Throws<ArgumentException>(() => TwintAppSwitch.BuildAndroidIntentUrl("123", "/relative"));
+        }
+
         [Fact]
         public void Ios_url_matches_the_official_sdk()
         {
             var app = new IosAppScheme("twint-issuer1://", "UBS TWINT");
-            Assert.Equal(
-                "twint-issuer1://applinks/?al_applink_data={\"app_action_type\":\"TWINT_PAYMENT\",\"extras\":{\"code\":\"54321\"},\"referer_app_link\":{\"target_url\":\"\",\"url\":\"\",\"app_name\":\"EXTERNAL_WEB_BROWSER\"},\"version\":\"6.0\"}",
-                TwintAppSwitch.BuildIosAppUrl(app, 54321));
-            Assert.Contains("\"code\":\"a\\\"b\"", TwintAppSwitch.BuildIosAppUrl(app, "a\"b"));
+            const string json = "{\"app_action_type\":\"TWINT_PAYMENT\",\"extras\":{\"code\":\"54321\"},\"referer_app_link\":{\"target_url\":\"\",\"url\":\"\",\"app_name\":\"EXTERNAL_WEB_BROWSER\"},\"version\":\"6.0\"}";
+            var url = TwintAppSwitch.BuildIosAppUrl(app, 54321);
+            Assert.Equal("twint-issuer1://applinks/?al_applink_data=" + Uri.EscapeDataString(json), url);
+            // Once decoded, the query carries exactly the JSON of the official SDK; nothing in it is left unencoded.
+            Assert.Equal(json, Uri.UnescapeDataString(url.Substring(url.IndexOf('=') + 1)));
+            Assert.DoesNotContain("{", url);
+            Assert.DoesNotContain("\"", url);
+            Assert.DoesNotContain("#", url);
+            Assert.DoesNotContain("&", url);
         }
 
         [Theory]

@@ -22,5 +22,6 @@ First preview, tested against a scripted transport only (not yet against the TWI
 - `Money` (decimal), enums for every status, typed exceptions for SOAP faults, transport and protocol errors.
 - Polling helpers with increasing delay, timeout, tolerance of transient errors and cancellation.
 - App switch helpers: Android intent URL, iOS issuer URLs and app list, device detection; QR code data URI reader.
+  Strict validation of iOS schemes (`twint-xxx://`), of tokens and of the fallback URL; all values percent-encoded.
 - `TwintAddress` parser for the single-string shipping address of the Express Checkout.
 - `ScriptedSoapTransport` to test applications without a certificate.
